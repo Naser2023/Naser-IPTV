@@ -3,9 +3,6 @@ name: Build Naser IPTV APK
 on:
   push:
     branches: [main]
-    paths:
-      - "NaserIPTV-AndroidStudio-v3.zip"
-      - ".github/workflows/android.yml"
   workflow_dispatch:
 
 permissions:
@@ -15,7 +12,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout source archive
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
@@ -29,70 +26,13 @@ jobs:
         with:
           gradle-version: "8.11.1"
 
-      - name: Extract Android project
-        run: |
-          test -f NaserIPTV-AndroidStudio-v3.zip
-          mkdir -p source
-          unzip -q NaserIPTV-AndroidStudio-v3.zip -d source
-          test -f source/settings.gradle.kts
-          test -f source/app/build.gradle.kts
-
-      - name: Patch Android build compatibility
-        working-directory: source
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          import re
-
-          build = Path("app/build.gradle.kts")
-          s = build.read_text()
-          if "sourceCompatibility = JavaVersion.VERSION_17" not in s:
-              s, count = re.subn(
-                  r"(\s*compileSdk\s*=\s*35\s*\n)",
-                  r'\1    compileOptions {\n        sourceCompatibility = JavaVersion.VERSION_17\n        targetCompatibility = JavaVersion.VERSION_17\n    }\n',
-                  s, count=1
-              )
-              if count != 1:
-                  raise SystemExit("Could not locate compileSdk line in app/build.gradle.kts")
-          if 'kotlinOptions { jvmTarget = "17" }' not in s:
-              s = s.replace(
-                  "    defaultConfig {",
-                  '    kotlinOptions { jvmTarget = "17" }\n    defaultConfig {',
-                  1
-              )
-          build.write_text(s)
-
-          main = Path("app/src/main/java/com/naser/iptv/MainActivity.kt")
-          s = main.read_text()
-          s = s.replace("override fun getItemId(position: Int) = position",
-                        "override fun getItemId(position: Int): Long = position.toLong()")
-          main.write_text(s)
-
-          player = Path("app/src/main/java/com/naser/iptv/PlayerActivity.kt")
-          s = player.read_text()
-          s = s.replace(
-              "import com.google.android.exoplayer2.trackselection.TrackSelectionDialogBuilder",
-              "import com.google.android.exoplayer2.ui.TrackSelectionDialogBuilder"
-          )
-          s = s.replace(
-              "TrackSelectionDialogBuilder(this, title, trackSelector, renderer)",
-              "TrackSelectionDialogBuilder(this, title, exo, renderer)"
-          )
-          s = s.replace(
-              "            .setShowDisableOption(trackType == C.TRACK_TYPE_TEXT)\n",
-              ""
-          )
-          player.write_text(s)
-          PY
-
       - name: Build debug APK
-        working-directory: source
         run: gradle --no-daemon --stacktrace assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Naser-IPTV-debug-APK
-          path: source/app/build/outputs/apk/debug/*.apk
+          path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
