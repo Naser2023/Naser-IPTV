@@ -1,34 +1,67 @@
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:background="#090B12" android:fillViewport="true">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
-        android:orientation="vertical" android:padding="24dp" android:gravity="center_horizontal">
+    android:orientation="vertical" android:background="#090B12" android:padding="16dp">
+
+    <TextView android:id="@+id/header" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="NASER IPTV"
+        android:textColor="#FFFFFF" android:textSize="24sp" android:textStyle="bold"
+        android:gravity="center" android:padding="12dp"/>
+
+    <LinearLayout android:id="@+id/loginPanel" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:orientation="vertical">
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_marginTop="52dp" android:text="NASER IPTV" android:textColor="#FFFFFF"
-            android:textSize="30sp" android:textStyle="bold" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_marginTop="8dp" android:text="Connect with your Xtream Codes account"
-            android:textColor="#A9AEC0" android:textSize="14sp" />
+            android:text="Connect with your Xtream Codes account" android:textColor="#A9AEC0"/>
         <EditText android:id="@+id/serverUrl" android:layout_width="match_parent"
-            android:layout_height="56dp" android:layout_marginTop="44dp"
-            android:hint="Server URL (https://example.com:8080)" android:inputType="textUri"
-            android:singleLine="true" android:padding="14dp" android:textColor="#FFFFFF"
-            android:textColorHint="#8C91A3" android:backgroundTint="#6C4DFF" />
+            android:layout_height="56dp" android:layout_marginTop="18dp"
+            android:hint="Server URL (http://server:port)" android:inputType="textUri"
+            android:singleLine="true" android:textColor="#FFFFFF" android:textColorHint="#8C91A3"/>
         <EditText android:id="@+id/username" android:layout_width="match_parent"
-            android:layout_height="56dp" android:layout_marginTop="14dp" android:hint="Username"
-            android:singleLine="true" android:padding="14dp" android:textColor="#FFFFFF"
-            android:textColorHint="#8C91A3" android:backgroundTint="#6C4DFF" />
+            android:layout_height="56dp" android:hint="Username" android:singleLine="true"
+            android:textColor="#FFFFFF" android:textColorHint="#8C91A3"/>
         <EditText android:id="@+id/password" android:layout_width="match_parent"
-            android:layout_height="56dp" android:layout_marginTop="14dp" android:hint="Password"
-            android:inputType="textPassword" android:singleLine="true" android:padding="14dp"
-            android:textColor="#FFFFFF" android:textColorHint="#8C91A3"
-            android:backgroundTint="#6C4DFF" />
+            android:layout_height="56dp" android:hint="Password" android:inputType="textPassword"
+            android:singleLine="true" android:textColor="#FFFFFF" android:textColorHint="#8C91A3"/>
         <Button android:id="@+id/connectButton" android:layout_width="match_parent"
-            android:layout_height="56dp" android:layout_marginTop="28dp"
-            android:text="CONNECT" android:textAllCaps="false" />
-        <TextView android:id="@+id/statusText" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:layout_marginTop="18dp"
-            android:gravity="center" android:text="Ready" android:textColor="#A9AEC0"
-            android:textSize="14sp" />
+            android:layout_height="56dp" android:layout_marginTop="16dp"
+            android:text="CONNECT" android:textAllCaps="false"/>
     </LinearLayout>
-</ScrollView>
+
+    <TextView android:id="@+id/statusText" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:padding="8dp" android:gravity="center"
+        android:text="Ready" android:textColor="#A9AEC0"/>
+
+    <LinearLayout android:id="@+id/contentPanel" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical"
+        android:visibility="gone">
+        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:scrollbars="none">
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <Button android:id="@+id/liveTab" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="LIVE TV"/>
+                <Button android:id="@+id/moviesTab" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="MOVIES"/>
+                <Button android:id="@+id/seriesTab" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="SERIES"/>
+            </LinearLayout>
+        </HorizontalScrollView>
+        <TextView android:id="@+id/sectionTitle" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Live TV"
+            android:textColor="#FFFFFF" android:textSize="18sp" android:textStyle="bold"
+            android:paddingTop="8dp" android:paddingBottom="8dp"/>
+        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:scrollbars="none">
+            <LinearLayout android:id="@+id/categoryContainer" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:orientation="horizontal"/>
+        </HorizontalScrollView>
+        <com.google.android.exoplayer2.ui.PlayerView
+            android:id="@+id/playerView" android:layout_width="match_parent"
+            android:layout_height="190dp" android:layout_marginTop="8dp"
+            android:visibility="gone"/>
+        <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1">
+            <LinearLayout android:id="@+id/itemContainer" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical"/>
+        </ScrollView>
+    </LinearLayout>
+</LinearLayout>
